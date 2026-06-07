@@ -115,7 +115,12 @@ LOGIN_URL = '/admin/login/'
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+# Vercel CDN serves collected static files; simple storage avoids manifest 404s.
+if os.environ.get('VERCEL'):
+    STATICFILES_STORAGE = 'django.contrib.staticfiles.storage.StaticFilesStorage'
+else:
+    STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 X_FRAME_OPTIONS = 'SAMEORIGIN'
 
@@ -123,6 +128,8 @@ JAZZMIN_SETTINGS = {
     'site_title': 'ARAPS Admin',
     'site_header': 'ARAPS',
     'site_brand': 'ARAPS',
+    'site_logo': None,
+    'site_icon': None,
     'welcome_sign': 'Welcome to ARAPS Admin Panel',
     'copyright': 'ARAPS - Academic Result Analysis & Prediction System',
     'show_sidebar': True,
