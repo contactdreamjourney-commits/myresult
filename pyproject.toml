@@ -2,6 +2,20 @@
 name = "araps"
 version = "1.0.0"
 requires-python = ">=3.12"
+dependencies = [
+    "asgiref==3.11.1",
+    "charset-normalizer==3.4.7",
+    "Django==5.1.5",
+    "django-jazzmin==3.0.4",
+    "dj-database-url",
+    "psycopg2-binary",
+    "pillow==12.2.0",
+    "python-slugify==8.0.4",
+    "reportlab==4.5.0",
+    "sqlparse==0.5.5",
+    "tzdata==2026.2",
+    "whitenoise",
+]
 
 [tool.vercel]
 entrypoint = "result_system.wsgi:application"
